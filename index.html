@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fbe4e8">
+<title>Для тебя 💌</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#f7c6d0;--powder:#fbe4e8;--milk:#fffaf6;--peach:#ffdcc8;--wine:#7b2442;--rose:#d9567a;--ink:#4d2b36}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{overflow-x:hidden}
+body{min-height:100vh;min-height:100dvh;font-family:Montserrat,system-ui,sans-serif;color:var(--ink);line-height:1.65;
+ background:linear-gradient(135deg,var(--powder),var(--pink),var(--peach),var(--milk));background-size:300% 300%;animation:bg 18s ease infinite}
+body[data-s="1"],body[data-s="3"]{background-image:linear-gradient(160deg,var(--milk),var(--powder),var(--peach),var(--pink))}
+body[data-s="5"]{background-image:linear-gradient(200deg,var(--pink),var(--powder),var(--milk),var(--peach))}
+@keyframes bg{50%{background-position:100% 100%}}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.f{position:absolute;bottom:-40px;color:var(--rose);opacity:0;animation:fly linear forwards}
+@keyframes fly{10%{opacity:.55}85%{opacity:.35}to{transform:translate(var(--dx),-115vh) rotate(var(--r));opacity:0}}
+.p{position:fixed;left:0;top:0;pointer-events:none;z-index:40;animation:burst 1.5s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.4);opacity:0}}
+main{position:relative;z-index:1;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;
+ padding:calc(56px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom))}
+.screen{width:100%;max-width:560px;text-align:center;transition:opacity .55s,transform .55s,filter .55s}
+.screen.out{opacity:0;transform:translateY(-24px) scale(.97);filter:blur(8px);pointer-events:none}
+.card{background:rgba(255,250,246,.62);border:1px solid rgba(255,255,255,.85);border-radius:30px;padding:30px 22px;
+ -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 20px 60px rgba(123,36,66,.16)}
+h1,h2,.script{font-family:"Marck Script",cursive;font-weight:400;color:var(--wine);line-height:1.25;overflow-wrap:break-word}
+h1{font-size:clamp(2.2rem,10vw,3.6rem)}
+h2{font-size:clamp(1.9rem,8vw,2.7rem);margin-bottom:14px}
+p{margin:12px 0;white-space:pre-line;overflow-wrap:break-word}
+.small{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rose);font-weight:600}
+.r{opacity:0;animation:rise .9s ease forwards}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.btn{display:inline-block;border:0;border-radius:99px;padding:15px 28px;font:600 1rem Montserrat,system-ui,sans-serif;color:#fff;cursor:pointer;
+ background:linear-gradient(135deg,var(--rose),var(--wine));box-shadow:0 10px 26px rgba(123,36,66,.3);transition:transform .25s,box-shadow .25s;touch-action:manipulation}
+.btn:hover{transform:scale(1.05);box-shadow:0 14px 34px rgba(123,36,66,.4)}
+.btn:active{transform:scale(.96)}
+.big{width:100%;max-width:360px;padding:19px 24px;font-size:1.08rem;margin-top:10px}
+.soft{background:var(--milk);color:var(--wine)}
+.arena{position:relative;height:150px;margin-top:14px}
+#no{position:absolute;left:calc(50% - 65px);top:20px;width:130px;white-space:nowrap;padding-inline:8px;transition:left .35s cubic-bezier(.3,1.5,.5,1),top .35s cubic-bezier(.3,1.5,.5,1),transform .35s}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.place{border:1px solid #fff;border-radius:22px;padding:22px 8px;min-height:130px;cursor:pointer;color:var(--wine);
+ background:linear-gradient(160deg,#fff,var(--powder));box-shadow:0 8px 22px rgba(123,36,66,.13);font:600 .95rem Montserrat,system-ui,sans-serif;transition:transform .25s,box-shadow .25s}
+.place span{display:block;font-size:2rem;margin-bottom:6px}
+.place:hover{transform:translateY(-5px) rotate(-1deg);box-shadow:0 16px 30px rgba(123,36,66,.2)}
+.place:active{transform:scale(.94)}
+.place.gone{animation:gone .6s ease forwards;pointer-events:none}
+@keyframes gone{40%{transform:scale(1.07) rotate(4deg)}to{transform:scale(0) rotate(-25deg);opacity:0}}
+.note{min-height:3.4em;font-weight:500;color:var(--wine)}
+.pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+.date{display:inline-block;background:var(--milk);border-radius:18px;padding:12px 22px;margin:8px 0;font-weight:600;color:var(--wine);box-shadow:0 6px 18px rgba(123,36,66,.1)}
+.time{display:flex;gap:10px;justify-content:center;align-items:center;margin:14px 0}
+.time button{width:52px;height:52px;border-radius:50%;border:0;background:var(--milk);color:var(--wine);font-size:1.5rem;cursor:pointer;box-shadow:0 6px 16px rgba(123,36,66,.14);touch-action:manipulation}
+#time{width:150px;text-align:center;font:600 2rem Montserrat,system-ui,sans-serif;color:var(--wine);border:2px solid var(--pink);border-radius:18px;padding:9px 4px;background:#fff;outline:0}
+#time:focus{border-color:var(--rose)}
+.quote{font-family:"Marck Script",cursive;font-size:1.55rem;color:var(--wine);border-block:1px solid var(--pink);padding:14px 4px;margin:20px 0;line-height:1.4}
+.env{width:150px;height:100px;margin:16px auto;position:relative;border-radius:12px;background:var(--peach);overflow:hidden;box-shadow:0 10px 24px rgba(123,36,66,.2);animation:float 4s ease-in-out infinite;pointer-events:none}
+.env:before{content:"";position:absolute;inset:0;background:var(--pink);clip-path:polygon(0 0,100% 0,50% 62%)}
+.env:after{content:"❤";position:absolute;left:50%;top:60%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:var(--wine);color:#fff;display:grid;place-items:center}
+@keyframes float{50%{transform:translateY(-8px) rotate(2deg)}}
+.stack>*+*{margin-top:18px}
+.whisper{font-family:"Marck Script",cursive;font-size:1.25rem;color:var(--wine);margin:18px 8px 0;min-height:1.6em}
+.link{background:none;border:0;color:var(--wine);text-decoration:underline;font:inherit;font-size:.8rem;margin-top:22px;cursor:pointer;opacity:.7;padding:8px}
+.corner{position:fixed;z-index:20;top:calc(8px + env(safe-area-inset-top));width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.55);color:var(--wine);cursor:pointer;font-size:1.1rem}
+#mute{right:10px}
+#secret{left:10px;background:transparent;opacity:.18}
+.overlay{position:fixed;inset:0;z-index:30;background:rgba(77,27,45,.45);display:flex;align-items:center;justify-content:center;padding:18px}
+[hidden]{display:none!important}
+.modal{background:var(--milk);border-radius:28px;padding:28px 22px;max-width:420px;width:100%;text-align:center;max-height:92dvh;overflow:auto}
+#admin{align-items:stretch}
+#admin .modal{max-width:640px;text-align:left}
+#admin h3{margin:20px 0 6px;color:var(--wine)}
+#admin label{display:block;font-size:.8rem;font-weight:600;margin-top:12px}
+#admin input,#admin textarea,#admin select{width:100%;font:16px Montserrat,system-ui,sans-serif;padding:9px 11px;border:1px solid var(--pink);border-radius:12px;margin-top:4px;background:#fff;color:var(--ink)}
+#admin input[type=color]{height:42px;padding:3px}
+#admin input[type=checkbox]{width:auto;margin-right:8px}
+#admin .btn{width:100%;margin-top:10px}
+body.calm *,body.calm *:before,body.calm *:after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important}
+body.calm #fx,body.calm .p{display:none}
+</style>
+</head>
+<body>
+<div id="fx" aria-hidden="true"></div>
+<button class="corner" id="secret" aria-label="·">✿</button>
+<button class="corner" id="mute" aria-label="Музыка">♪</button>
+<main><section class="screen" id="app"></section></main>
+<div class="overlay" id="toast" hidden></div>
+<div class="overlay" id="admin" hidden></div>
+<audio id="audio" loop></audio>
+
+<script>
+"use strict";
+/* ===== НАСТРОЙКИ ПО УМОЛЧАНИЮ =====
+   Всё можно менять здесь или в скрытой панели.
+   {name} имя, {nameGen} имя в родительном падеже, {date}, {day}, {time}, {place} */
+const DEFAULTS = {
+ name:"Эльнура", nameGen:"Эльнуры",
+ p1:"Istanbul Picnic", p2:"Global Coffee", p3:"Bayrim", p4:"Boost", correct:"4",
+ date:"2026-12-30", from:"18:40", to:"19:10",
+ cPink:"#f7c6d0", cPowder:"#fbe4e8", cMilk:"#fffaf6", cPeach:"#ffdcc8", cRose:"#d9567a", cWine:"#7b2442",
+ anim:true, music:true, volume:35, musicUrl:"",
+
+ s1a:"{name}…", s1b:"Прости, пожалуйста… ❤️", s1btn:"Прочитать дальше",
+ s2h:"Знаешь, {name}…",
+ s2t:"Я не всегда умею правильно подбирать слова, но есть кое-что, в чём я абсолютно уверен.\n\nЯ тебя очень люблю.\n\nТы для меня невероятно дорогой человек. Мне нравится видеть твою улыбку, слышать твой голос, проводить с тобой время и даже просто знать, что ты есть в моей жизни.\n\nЯ не обещаю, что каждый день будет идеальным, но обещаю стараться, ценить тебя, заботиться о тебе и делать всё возможное, чтобы ты чувствовала себя любимой.\n\nМне хочется создавать с тобой счастливые воспоминания, смеяться вместе, гулять, разговаривать обо всём на свете и просто быть рядом.\n\nИ сегодня я хочу подарить нам ещё один маленький счастливый момент…\n\nПоэтому у меня есть к тебе предложение. ❤️",
+ s2btn:"Я слушаю… 💗",
+ s3s:"Особенное приглашение для {nameGen} 💌", s3h:"Пойдёшь со мной на свидание?",
+ s3t:"Я хочу провести с тобой прекрасный вечер, забыть обо всём лишнем, наслаждаться моментом и просто быть рядом с тобой.\n\nУ меня уже есть небольшой план…",
+ s3yes:"Конечно, с удовольствием ❤️", s3no:"Нет 🙈",
+ s4h:"Ну что, {name}, определимся с местом нашего маленького приключения? 🌷",
+ s4t:"Выбирай внимательно, от этого зависит наш вечер!",
+ wrong1:"Хммм… неплохая попытка, но сердечко подсказывает, что не туда 😌",
+ wrong2:"Ой, кажется, мы немного свернули не туда 😂",
+ wrong3:"Ну почти… но я знаю место получше! 💗",
+ wrong4:"Ой, а давай попробуем другое место 🙈",
+ winH:"ВОТ! А ты умеешь принимать правильные решения! ❤️", winT:"Кажется, у нас будет прекрасный вечер!", winBtn:"Узнать, когда встречаемся →",
+ s5h:"Теперь осталось договориться о самом главном…", s5t:"Когда же мы отправимся на наше свидание?",
+ early:"Я не успевааааю 😭 Давай чуть позже!", late:"Чё таааак позднооо 😭 Я столько ждать не готов!",
+ good:"Идеально! Вот теперь всё сходится! 💗", bad:"Напиши время в формате ЧЧ:ММ 🙂", s5btn:"Всё, договорились! ❤️",
+ s6h:"Ну всё, теперь официально! 💗",
+ s6t:"{name}, мы договорились!\n\n{date}.\n\nВремя: {time}.\n\nМесто: ресторан {place}, город Семей.\n\nЯ очень хочу провести этот вечер с тобой.\n\nПожалуйста, оденься очень красиво, потому что этот вечер должен быть особенным.\n\nА я постараюсь сделать всё, чтобы ты улыбалась как можно чаще.\n\nХочу, чтобы этот вечер стал одним из тех воспоминаний, которые потом вызывают улыбку даже спустя долгое время.\n\nС нетерпением жду нашей встречи.\n\nЯ тебя люблю. ❤️",
+ s6q:"И, пожалуйста, не забудь хорошее настроение. Остальное я постараюсь организовать сам. 🥹",
+ envH:"И ещё кое-что…", envT:"У меня есть для тебя один маленький сюрприз.\n\nНо его ты получишь только при нашей встрече.\n\nТак что до {day}, {name}… 💌❤️",
+ agree:"Я согласна! 💗",
+ doneH:"Приглашение принято!", doneT:"Теперь осталось дождаться нашего вечера 🥹❤️",
+ share:"Сообщить тебе 💌", shareText:"Я согласна! 💗 Встречаемся {day} в {time}, {place}.",
+ restart:"Начать заново",
+ h1:"Я надеюсь, ты уже немного заинтригована",
+ h2:"Осталось совсем немного, не торопись ❤️",
+ h3:"Ты же знаешь, я хочу, чтобы этот вечер был особенным именно для тебя",
+ h4:"{name}, ты уже вызываешь у меня улыбку, хотя свидание ещё даже не началось",
+ h5:"Кажется, я уже начинаю ждать {day} сильнее обычного",
+ h6:"Кажется, этот вечер будет особенным"
+};
+
+const LABELS = {
+ name:"Имя", nameGen:"Имя в родительном падеже (для кого?)",
+ p1:"Ресторан 1", p2:"Ресторан 2", p3:"Ресторан 3", p4:"Ресторан 4", correct:"Правильный ресторан",
+ date:"Дата встречи", from:"Время: с", to:"Время: до",
+ cPink:"Нежно-розовый", cPowder:"Пудровый", cMilk:"Молочный", cPeach:"Персиковый", cRose:"Розовый акцент", cWine:"Бордовый",
+ anim:"Анимации", music:"Музыка", volume:"Громкость", musicUrl:"Своя музыка: имя файла (music.mp3) или ссылка. Пусто = встроенная мелодия",
+ s1a:"Экран 1: обращение", s1b:"Экран 1: фраза", s1btn:"Экран 1: кнопка", s2h:"Признание: заголовок", s2t:"Признание: текст", s2btn:"Признание: кнопка",
+ s3s:"Приглашение: надпись", s3h:"Приглашение: заголовок", s3t:"Приглашение: описание", s3yes:"Кнопка «Да»", s3no:"Кнопка «Нет»",
+ s4h:"Ресторан: заголовок", s4t:"Ресторан: подзаголовок", wrong1:"Ошибка: ресторан 1", wrong2:"Ошибка: ресторан 2", wrong3:"Ошибка: ресторан 3", wrong4:"Ошибка: ресторан 4",
+ winH:"Победа: заголовок", winT:"Победа: подзаголовок", winBtn:"Победа: кнопка", s5h:"Время: заголовок", s5t:"Время: подзаголовок",
+ early:"Слишком рано", late:"Слишком поздно", good:"Время подходит", bad:"Неверный формат", s5btn:"Время: кнопка",
+ s6h:"Финал: заголовок", s6t:"Финал: сообщение", s6q:"Финал: выделенная фраза", envH:"Сюрприз: заголовок", envT:"Сюрприз: текст",
+ agree:"Кнопка согласия", doneH:"Уведомление: заголовок", doneT:"Уведомление: текст", share:"Кнопка отправки ответа", shareText:"Текст ответа", restart:"Кнопка перезапуска",
+ h1:"Милая фраза 1", h2:"Милая фраза 2", h3:"Милая фраза 3", h4:"Милая фраза 4", h5:"Милая фраза 5", h6:"Милая фраза 6"
+};
+
+/* ===== ХРАНЕНИЕ ===== */
+const store = {
+ get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},
+ set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},
+ del(k){try{localStorage.removeItem(k)}catch(e){}}
+};
+const b64 = {
+ enc:o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_"),
+ dec:s=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0))))
+};
+// Настройки из персональной ссылки (#c=...) имеют приоритет
+if(location.hash.startsWith("#c=")){
+ try{const o=b64.dec(location.hash.slice(3));
+   if(JSON.stringify(o)!==JSON.stringify(store.get("inv_cfg"))){store.set("inv_cfg",o);store.del("inv_state")}
+   var linked=o}catch(e){}
+}
+let C = {...DEFAULTS, ...(typeof linked==="object"?linked:store.get("inv_cfg")||{})};
+const FRESH = {screen:0,removed:[],won:false,time:"",accepted:false};
+let S = {...FRESH, ...(store.get("inv_state")||{})};
+const save=()=>store.set("inv_state",S);
+
+const $=s=>document.querySelector(s);
+const app=$("#app");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MONTHS=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+function fill(k){
+ const [y,m,d]=C.date.split("-").map(Number);
+ const day=d+" "+MONTHS[m-1];
+ const v={name:C.name,nameGen:C.nameGen,day,date:day+" "+y+" года",time:S.time,place:C["p"+C.correct]};
+ return String(k==="dateLine"?"{date}":C[k]).replace(/\{(\w+)\}/g,(a,x)=>x in v?v[x]:a);
+}
+const t=k=>esc(fill(k));
+
+/* ===== ЭФФЕКТЫ ===== */
+const SYM=["❤","♡","✿","✦","❀"];
+function floatOne(){
+ if(!C.anim||document.hidden)return;
+ const e=document.createElement("i");e.className="f";e.textContent=SYM[Math.random()*SYM.length|0];
+ const dur=9+Math.random()*9;
+ e.style.cssText=`left:${Math.random()*94}%;font-size:${11+Math.random()*18}px;animation-duration:${dur}s;--dx:${Math.random()*80-40}px;--r:${Math.random()*360}deg`;
+ $("#fx").append(e);setTimeout(()=>e.remove(),dur*1000);
+}
+setInterval(()=>{if(S.screen>0)floatOne()},650);
+function burst(n=40){
+ if(!C.anim)return;
+ for(let i=0;i<n;i++){
+  const e=document.createElement("i");e.className="p";e.textContent=["💗","❤️","🌸","✨","💕"][i%5];
+  const a=Math.random()*6.28,d=60+Math.random()*Math.min(innerWidth,500)*.55;
+  e.style.cssText=`left:${innerWidth/2-10}px;top:${innerHeight/2}px;font-size:${14+Math.random()*16}px;--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d*1.3}px;--r:${Math.random()*400-200}deg`;
+  document.body.append(e);setTimeout(()=>e.remove(),1600);
+ }
+}
+
+/* ===== МУЗЫКА ===== */
+let ctx,master,loop,step=0,muted=false,started=false;
+const audio=$("#audio");
+function tone(f,at,len,vol){
+ const o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.value=f;
+ g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(vol,at+.06);g.gain.exponentialRampToValueAtTime(.001,at+len);
+ o.connect(g).connect(master);o.start(at);o.stop(at+len);
+}
+function bar(){
+ const chords=[[261.6,329.6,392,493.9],[220,261.6,329.6,392],[174.6,220,261.6,329.6],[196,246.9,293.7,392]];
+ const ch=chords[step++%4],now=ctx.currentTime;
+ tone(ch[0]/2,now,3.6,.25);
+ [0,1,2,3,2,1].forEach((n,i)=>tone(ch[n]*2,now+i*.6,1.6,.14));
+}
+function stopMusic(){clearInterval(loop);loop=null;audio.pause()}
+function playMusic(){
+ stopMusic();
+ $("#mute").textContent=(muted||!C.music)?"🔇":"♪";
+ if(!C.music||muted||!started)return;
+ if(C.musicUrl){
+  if(audio.getAttribute("src")!==C.musicUrl)audio.src=C.musicUrl;
+  audio.volume=C.volume/100;audio.play().catch(()=>{});return;
+ }
+ try{
+  if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.connect(ctx.destination)}
+  ctx.resume();master.gain.value=C.volume/100*.8;bar();loop=setInterval(bar,3600);
+ }catch(e){}
+}
+$("#mute").onclick=()=>{if(!started){started=true;muted=false}else muted=!muted;playMusic()};
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stopMusic();else playMusic()});
+
+/* ===== ЭКРАНЫ ===== */
+let busy=false,timers=[];
+const later=(f,ms)=>timers.push(setTimeout(f,C.anim?ms:Math.min(ms,50)));
+const r=(delay,html)=>`<div class="r" style="animation-delay:${delay}s">${html}</div>`;
+const whisper=k=>`<div class="whisper" data-w="${k}"></div>`;
+function go(n){
+ if(busy)return;busy=true;
+ app.classList.add("out");
+ setTimeout(()=>{S.screen=n;save();render();busy=false},C.anim?550:20);
+}
+function render(){
+ timers.forEach(clearTimeout);timers=[];
+ document.body.dataset.s=S.screen;
+ app.innerHTML=[intro,love,invite,places,when,final][S.screen]();
+ app.classList.remove("out");scrollTo(0,0);
+ app.querySelectorAll("[data-w]").forEach(e=>later(()=>{e.textContent=fill(e.dataset.w);e.classList.add("pop")},3500));
+ if(S.screen===2)setupNo();
+ if(S.screen===3)setupPlaces();
+ if(S.screen===4)setupTime();
+}
+function intro(){return `
+ <h1 class="r" style="animation-delay:.4s">${t("s1a")}</h1>
+ <p class="script r" style="font-size:1.8rem;animation-delay:2.2s">${t("s1b")}</p>
+ <div class="r" style="animation-delay:3.6s;margin-top:26px"><button class="btn" data-a="start">${t("s1btn")}</button></div>`}
+function love(){
+ const ps=fill("s2t").split(/\n\s*\n/).map((p,i)=>`<p class="r" style="animation-delay:${.5+i*.9}s">${esc(p)}</p>`);
+ return `<div class="card"><h2>${t("s2h")}</h2>${ps.join("")}
+ ${r(.8+ps.length*.9,`<button class="btn big" data-a="listen">${t("s2btn")}</button>`)}</div>${whisper("h1")}`}
+function invite(){return `<div class="card">
+ <div class="small">${t("s3s")}</div><h2>${t("s3h")}</h2><p>${t("s3t")}</p>
+ <button class="btn big" data-a="yes">${t("s3yes")}</button>
+ <div class="arena"><button class="btn soft" id="no">${t("s3no")}</button></div></div>${whisper("h2")}`}
+function setupNo(){
+ const no=$("#no"),arena=no.parentElement;let last=0;
+ const run=e=>{
+  e.preventDefault();
+  if(Date.now()-last<250)return;last=Date.now();
+  const maxX=arena.clientWidth-no.offsetWidth-8,maxY=arena.clientHeight-no.offsetHeight-8;
+  let x,y,i=0;
+  do{x=4+Math.random()*maxX;y=4+Math.random()*maxY;i++}
+  while(i<30&&Math.hypot(x-no.offsetLeft,y-no.offsetTop)<Math.min(110,maxX*.6));
+  no.style.left=x+"px";no.style.top=y+"px";no.style.transform=`rotate(${Math.random()*24-12}deg)`;
+ };
+ ["pointerenter","pointerdown","click","focus"].forEach(n=>no.addEventListener(n,run));
+ no.addEventListener("touchstart",run,{passive:false});
+}
+const ICONS=["🧺","☕","🕯️","🥂"];
+function places(){
+ if(S.won)return `<div class="card pop"><div style="font-size:3.5rem">🎉💗🎉</div><h2>${t("winH")}</h2><p>${t("winT")}</p>
+  <button class="btn big" data-a="when">${t("winBtn")}</button></div>${whisper("h3")}`;
+ const cards=[1,2,3,4].filter(i=>!S.removed.includes(i)).map(i=>`<button class="place" data-p="${i}"><span>${ICONS[i-1]}</span>${t("p"+i)}</button>`).join("");
+ return `<div class="card"><h2>${t("s4h")}</h2><p>${t("s4t")}</p><div class="grid">${cards}</div><p class="note" id="note" aria-live="polite"></p></div>${whisper("h3")}`}
+function win(){S.won=true;save();render();burst(60)}
+function setupPlaces(){
+ let lock=false;
+ app.querySelectorAll(".place").forEach(b=>b.onclick=()=>{
+  const i=+b.dataset.p;
+  if(lock||busy||S.removed.includes(i))return;
+  lock=true;
+  if(i===+C.correct){win();return}
+  b.classList.add("gone");S.removed.push(i);save();
+  const note=$("#note");note.textContent=fill("wrong"+i);note.classList.remove("pop");void note.offsetWidth;note.classList.add("pop");
+  later(()=>{b.remove();lock=false;if(S.removed.length===3){lock=true;later(win,1800)}},600);
+ });
+ if(S.removed.length===3)later(win,800);
+}
+const mins=v=>{const m=/^([01]\d|2[0-3]):([0-5]\d)$/.exec(v);return m?m[1]*60+ +m[2]:null};
+const hhmm=n=>String(n/60|0).padStart(2,"0")+":"+String(n%60).padStart(2,"0");
+function when(){return `<div class="card"><h2>${t("s5h")}</h2><p>${t("s5t")}</p>
+ <div class="date">📅 ${t("dateLine")}</div>
+ <div class="time"><button data-d="-5" aria-label="Раньше">−</button>
+ <input id="time" inputmode="numeric" maxlength="5" placeholder="ЧЧ:ММ" autocomplete="off" value="${esc(S.time)}">
+ <button data-d="5" aria-label="Позже">+</button></div>
+ <p class="note" id="msg" aria-live="polite"></p>
+ <button class="btn big" id="ok" data-a="agreeTime" hidden>${t("s5btn")}</button></div>${whisper("h4")}${whisper("h5")}`}
+
+function checkTime(){
+ const v=$("#time").value,n=mins(v),msg=$("#msg"),ok=$("#ok");
+ let k="";
+ if(n===null)k=v.length>=5?"bad":"";
+ else k=n<mins(C.from)?"early":n>mins(C.to)?"late":"good";
+ const text=k?fill(k):"";
+ if(msg.textContent!==text){msg.textContent=text;msg.classList.remove("pop");void msg.offsetWidth;msg.classList.add("pop")}
+ ok.hidden=k!=="good";
+ S.time=k==="good"?v:"";save();
+}
+function setupTime(){
+ const input=$("#time");
+ input.oninput=()=>{
+  let d=input.value.replace(/[^\d:]/g,"");
+  if(!d.includes(":")){d=d.slice(0,4);if(d.length>2)d=d.slice(0,d.length-2)+":"+d.slice(-2)}
+  input.value=d;checkTime();
+ };
+ input.onblur=()=>{if(/^\d:\d\d$/.test(input.value))input.value="0"+input.value;if(input.value&&mins(input.value)===null){$("#msg").textContent=fill("bad")}else checkTime()};
+ app.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{
+  const n=mins(input.value);
+  input.value=hhmm(n===null?18*60+30:(n+ +b.dataset.d+1440)%1440);checkTime();
+ });
+ if(input.value)checkTime();
+}
+function final(){return `<div class="stack">
+ <div class="card">${r(.2,`<div style="font-size:2rem">🌸 ✨ 🌸</div><h1>${t("s6h")}</h1>`)}${r(.9,`<p>${t("s6t")}</p>`)}${r(1.6,`<div class="quote">${t("s6q")}</div>`)}</div>
+ <div class="card"><h2>${t("envH")}</h2><div class="env" aria-hidden="true"></div><p>${t("envT")}</p></div>
+ <button class="btn big" data-a="accept">${t("agree")}</button></div>
+ ${whisper("h6")}<button class="link" data-a="restart">↻ ${t("restart")}</button>`}
+
+function showDone(){
+ const box=$("#toast");
+ box.innerHTML=`<div class="modal pop"><div style="font-size:3rem">💞</div><h2>${t("doneH")}</h2><p>${t("doneT")}</p>
+  <button class="btn" data-a="share">${t("share")}</button><br><button class="link" data-a="close">Закрыть</button></div>`;
+ box.hidden=false;
+}
+const actions={
+ start(){started=true;playMusic();burst(30);go(1)},
+ listen(){go(2)},
+ yes(){if(busy)return;burst(55);go(3)},
+ when(){go(4)},
+ agreeTime(){const n=mins(S.time);if(n===null||n<mins(C.from)||n>mins(C.to))return;burst(45);go(5)},
+ accept(){S.accepted=true;save();burst(80);showDone()},
+ close(){$("#toast").hidden=true},
+ async share(){
+  const text=fill("shareText");
+  try{if(navigator.share){await navigator.share({text});return}}catch(e){if(e.name==="AbortError")return}
+  location.href="https://wa.me/?text="+encodeURIComponent(text);
+ },
+ restart(){S={...FRESH,removed:[]};save();go(0)}
+};
+document.addEventListener("click",e=>{
+ const a=e.target.closest("[data-a]");
+ if(!a)return;
+ if(!started&&a.dataset.a!=="close"){started=true;playMusic()}
+ actions[a.dataset.a]();
+});
+
+/* ===== СКРЫТАЯ ПАНЕЛЬ: 5 быстрых нажатий на цветок слева вверху, Ctrl+Shift+A или #admin ===== */
+function theme(){
+ const s=document.documentElement.style;
+ [["pink",C.cPink],["powder",C.cPowder],["milk",C.cMilk],["peach",C.cPeach],["rose",C.cRose],["wine",C.cWine]].forEach(([k,v])=>s.setProperty("--"+k,v));
+ document.body.classList.toggle("calm",!C.anim);
+}
+function field(k){
+ const v=C[k],l=LABELS[k]||k;
+ if(typeof DEFAULTS[k]==="boolean")return `<label><input type="checkbox" name="${k}" ${v?"checked":""}>${l}</label>`;
+ if(k==="correct")return `<label>${l}<select name="${k}">${[1,2,3,4].map(i=>`<option value="${i}" ${v==i?"selected":""}>${i}. ${esc(C["p"+i])}</option>`).join("")}</select></label>`;
+ const type=k==="date"?"date":k==="from"||k==="to"?"time":/^c[A-Z]/.test(k)?"color":k==="volume"?"range":"";
+ if(type||/^(p\d|name|nameGen|musicUrl)$/.test(k))return `<label>${l}<input type="${type||"text"}" name="${k}" value="${esc(v)}" ${k==="volume"?'min="0" max="100"':""}></label>`;
+ return `<label>${l}<textarea name="${k}" rows="${String(v).length>120?7:2}">${esc(v)}</textarea></label>`;
+}
+function openAdmin(){
+ const keys=Object.keys(DEFAULTS),main=keys.slice(0,keys.indexOf("s1a")),texts=keys.slice(keys.indexOf("s1a"));
+ const box=$("#admin");
+ box.innerHTML=`<form class="modal" id="form"><h2>Настройки</h2>
+  <p style="font-size:.85rem">Изменения видны только на этом устройстве. Чтобы их увидела она, после сохранения отправьте ей «ссылку для неё».</p>
+  <h3>Главное, цвета, музыка</h3>${main.map(field).join("")}
+  <h3>Все тексты</h3><p style="font-size:.8rem">Подстановки: {name} {nameGen} {date} {day} {time} {place}</p>${texts.map(field).join("")}
+  <button class="btn" type="submit">Сохранить</button>
+  <button class="btn" type="button" id="copy">Скопировать ссылку для неё</button>
+  <input id="url" readonly hidden>
+  <button class="btn soft" type="button" id="reset">Сбросить всё к исходному</button>
+  <button class="btn soft" type="button" id="closeAdmin">Закрыть</button></form>`;
+ box.hidden=false;
+ const form=$("#form");
+ const collect=()=>{
+  const diff={};
+  keys.forEach(k=>{const el=form.elements.namedItem(k);
+   let v=typeof DEFAULTS[k]==="boolean"?el.checked:k==="volume"?+el.value:el.value.replace(/\r/g,"");
+   if(v===""&&k!=="musicUrl")v=DEFAULTS[k];
+   if(v!==DEFAULTS[k])diff[k]=v});
+  return diff;
+ };
+ const apply=()=>{
+  const diff=collect(),next={...DEFAULTS,...diff};
+  if(mins(next.from)>mins(next.to)){alert("Начало интервала позже конца. Проверьте время.");return null}
+  C=next;store.set("inv_cfg",diff);S={...FRESH,removed:[]};save();
+  history.replaceState(null,"",location.pathname+location.search);
+  theme();render();playMusic();return diff;
+ };
+ form.onsubmit=e=>{e.preventDefault();if(apply())box.hidden=true};
+ $("#copy").onclick=async()=>{
+  const diff=apply();if(!diff)return;
+  const url=location.origin+location.pathname+(Object.keys(diff).length?"#c="+b64.enc(diff):"");
+  const out=$("#url");out.hidden=false;out.value=url;out.select();
+  try{await navigator.clipboard.writeText(url);$("#copy").textContent="Ссылка скопирована ✓"}
+  catch(e){$("#copy").textContent="Выделите и скопируйте ссылку ниже"}
+ };
+ $("#reset").onclick=()=>{
+  if(!confirm("Вернуть первоначальные настройки?"))return;
+  store.del("inv_cfg");store.del("inv_state");C={...DEFAULTS};S={...FRESH,removed:[]};
+  history.replaceState(null,"",location.pathname+location.search);
+  theme();render();playMusic();box.hidden=true;
+ };
+ $("#closeAdmin").onclick=()=>box.hidden=true;
+}
+let taps=0,tapTimer;
+$("#secret").onclick=()=>{clearTimeout(tapTimer);tapTimer=setTimeout(()=>taps=0,1500);if(++taps>=5){taps=0;openAdmin()}};
+document.addEventListener("keydown",e=>{if(e.ctrlKey&&e.shiftKey&&e.code==="KeyA"){e.preventDefault();openAdmin()}});
+
+theme();render();playMusic();
+if(location.hash==="#admin")openAdmin();
+</script>
+</body>
+</html>
